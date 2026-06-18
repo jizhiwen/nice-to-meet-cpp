@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nice to Meet C++ — Learning Roadmap</title>
+  <style>
+    :root {
+      --bg: #fafafa;
+      --surface: #ffffff;
+      --text: #1a1a2e;
+      --muted: #5c5c7a;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border: #e2e8f0;
+      --code-bg: #f1f5f9;
+      --pre-bg: #0f172a;
+      --pre-text: #e2e8f0;
+      --hr: #cbd5e1;
+      --check-done: #16a34a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 52rem;
+      margin: 0 auto;
+      background: var(--surface);
+      padding: 2.5rem 3rem;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin: 2.5rem 0 1rem;
+      color: var(--text);
+      scroll-margin-top: 1rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 1.75rem 0 0.75rem;
+      color: var(--muted);
+    }
+
+    p { margin: 0.75rem 0; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid var(--hr);
+      margin: 2rem 0;
+    }
+
+    strong { font-weight: 600; }
+
+    em { font-style: italic; }
+
+    code {
+      font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+    }
+
+    pre {
+      background: var(--pre-bg);
+      color: var(--pre-text);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      margin: 1rem 0;
+    }
+
+    pre code {
+      background: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--code-bg);
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td { background: #f8fafc; }
+
+    ol, ul {
+      margin: 0.75rem 0;
+      padding-left: 1.5rem;
+    }
+
+    li { margin: 0.35rem 0; }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      padding: 0.2rem 0;
+    }
+
+    .checklist input[type="checkbox"] {
+      margin-top: 0.35rem;
+      flex-shrink: 0;
+      width: 1rem;
+      height: 1rem;
+      accent-color: var(--accent);
+    }
+
+    .checklist li.done label { color: var(--check-done); }
+
+    .meta { color: var(--muted); font-size: 0.95rem; }
+
+    .phase-goal {
+      background: #eff6ff;
+      border-left: 4px solid var(--accent);
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .exercise, .resources {
+      margin: 1rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 1.5rem 1.25rem; }
+      h1 { font-size: 1.6rem; }
+      table { font-size: 0.85rem; }
+      th, td { padding: 0.45rem 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Nice to Meet C++</h1>
+
+    <p>A personal C++ learning repository. Study the concepts, write the code, and document what you learn.</p>
+
+    <p><strong>How to use this repo</strong></p>
+    <ol>
+      <li>Follow the phases below in order (or skip ahead only when you can explain the prerequisites).</li>
+      <li>For each topic: read → code a small exercise → write a note (like <a href="singleton.md"><code>singleton.md</code></a>).</li>
+      <li>Put exercises under <code>exercises/phase-XX-topic/</code> and notes at the repo root or under <code>notes/</code>.</li>
+      <li>Mark topics complete in the checklist as you go.</li>
+    </ol>
+
+    <hr>
+
+    <h2 id="roadmap-overview">Roadmap Overview</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Focus</th>
+          <th>Est. Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>0</td><td>Environment &amp; workflow</td><td>1 week</td></tr>
+        <tr><td>1</td><td>Language foundations</td><td>3–4 weeks</td></tr>
+        <tr><td>2</td><td>Modern C++ (11 → 23)</td><td>6–8 weeks</td></tr>
+        <tr><td>3</td><td>Memory, ownership &amp; safety</td><td>3–4 weeks</td></tr>
+        <tr><td>4</td><td>OOP, design &amp; architecture</td><td>4–5 weeks</td></tr>
+        <tr><td>5</td><td>STL &amp; generic programming</td><td>4–5 weeks</td></tr>
+        <tr><td>6</td><td>Concurrency &amp; parallelism</td><td>4–5 weeks</td></tr>
+        <tr><td>7</td><td>Systems &amp; low-level C++</td><td>4–6 weeks</td></tr>
+        <tr><td>8</td><td>Tooling, build &amp; quality</td><td>2–3 weeks</td></tr>
+        <tr><td>9</td><td>Expert topics</td><td>ongoing</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Total to strong intermediate:</strong> ~6–9 months at 10–15 hours/week<br>
+    <strong>Total to expert-level fluency:</strong> 1.5–3+ years of deliberate practice</p>
+
+    <hr>
+
+    <h2 id="phase-0">Phase 0 — Environment &amp; Workflow</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Compile, debug, and measure code confidently on your machine.</p>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="p0-1"><label for="p0-1">Install a modern toolchain: GCC 13+ or Clang 17+, CMake 3.20+</label></li>
+      <li><input type="checkbox" id="p0-2"><label for="p0-2">Pick an editor/IDE (VS Code + clangd, CLion, or Vim/Neovim + clangd)</label></li>
+      <li><input type="checkbox" id="p0-3"><label for="p0-3">Learn the compilation model: preprocessing → compilation → linking</label></li>
+      <li><input type="checkbox" id="p0-4"><label for="p0-4">Understand translation units, headers vs <code>.cpp</code>, include guards / <code>#pragma once</code></label></li>
+      <li><input type="checkbox" id="p0-5"><label for="p0-5">Use <code>g++</code> / <code>clang++</code> with <code>-std=c++20 -Wall -Wextra -Wpedantic</code></label></li>
+      <li><input type="checkbox" id="p0-6"><label for="p0-6">Debug with GDB or LLDB (breakpoints, backtrace, watch variables)</label></li>
+      <li><input type="checkbox" id="p0-7"><label for="p0-7">Run Valgrind or AddressSanitizer once on a small program</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Write <code>hello.cpp</code>, a <code>CMakeLists.txt</code>, build in <code>build/</code>, debug a deliberate crash.</p>
+
+    <p class="resources"><strong>Resources:</strong> <a href="https://en.cppreference.com/w/cpp/compiler_support">cppreference — compiler support</a>, <a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html">CMake tutorial</a></p>
+
+    <hr>
+
+    <h2 id="phase-1">Phase 1 — Language Foundations</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Read and write correct C++ without relying on C habits alone.</p>
+
+    <h3>1.1 Types &amp; expressions</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p1-1-1"><label for="p1-1-1">Fundamental types, <code>auto</code>, <code>decltype</code></label></li>
+      <li><input type="checkbox" id="p1-1-2"><label for="p1-1-2">References vs pointers (when and why)</label></li>
+      <li><input type="checkbox" id="p1-1-3"><label for="p1-1-3"><code>const</code> correctness (<code>const</code>, <code>constexpr</code>, <code>consteval</code>)</label></li>
+      <li><input type="checkbox" id="p1-1-4"><label for="p1-1-4">Scope, linkage, storage duration</label></li>
+      <li><input type="checkbox" id="p1-1-5"><label for="p1-1-5">Operators, precedence, implicit conversions</label></li>
+    </ul>
+
+    <h3>1.2 Control flow &amp; functions</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p1-2-1"><label for="p1-2-1"><code>if</code> / <code>switch</code> / loops; range-based <code>for</code></label></li>
+      <li><input type="checkbox" id="p1-2-2"><label for="p1-2-2">Functions: overloading, default arguments, <code>inline</code></label></li>
+      <li><input type="checkbox" id="p1-2-3"><label for="p1-2-3"><code>enum</code> / <code>enum class</code></label></li>
+      <li><input type="checkbox" id="p1-2-4"><label for="p1-2-4">Error handling basics: exceptions vs error codes (know both exist)</label></li>
+    </ul>
+
+    <h3>1.3 Classes &amp; structs</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p1-3-1"><label for="p1-3-1">Constructors, destructors, copy/move (high-level first)</label></li>
+      <li><input type="checkbox" id="p1-3-2"><label for="p1-3-2"><code>public</code> / <code>protected</code> / <code>private</code></label></li>
+      <li><input type="checkbox" id="p1-3-3"><label for="p1-3-3"><code>static</code> members, <code>this</code>, member initialization lists</label></li>
+      <li><input type="checkbox" id="p1-3-4"><label for="p1-3-4">Rule of Zero / Three / Five (intro)</label></li>
+    </ul>
+
+    <h3>1.4 I/O &amp; strings</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p1-4-1"><label for="p1-4-1"><code>std::string</code>, <code>std::string_view</code></label></li>
+      <li><input type="checkbox" id="p1-4-2"><label for="p1-4-2">Streams (<code>iostream</code>), formatting basics</label></li>
+      <li><input type="checkbox" id="p1-4-3"><label for="p1-4-3">File I/O</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Implement a small <code>BankAccount</code> class with deposit/withdraw and unit-test-style <code>main</code> checks.</p>
+
+    <p class="resources"><strong>Resources:</strong> <em>A Tour of C++</em> (Stroustrup) — Part I; <a href="https://www.learncpp.com/">LearnCpp.com</a></p>
+
+    <hr>
+
+    <h2 id="phase-2">Phase 2 — Modern C++ (C++11 → C++23)</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Write idiomatic C++ using features added after C++03.</p>
+
+    <h3>2.1 C++11/14 core</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p2-1-1"><label for="p2-1-1">Uniform initialization <code>{}</code>, <code>nullptr</code></label></li>
+      <li><input type="checkbox" id="p2-1-2"><label for="p2-1-2">Range-based for, <code>auto</code> deduction rules</label></li>
+      <li><input type="checkbox" id="p2-1-3"><label for="p2-1-3">Lambda expressions (capture, <code>mutable</code>, generic lambdas)</label></li>
+      <li><input type="checkbox" id="p2-1-4"><label for="p2-1-4"><code>std::unique_ptr</code>, <code>std::shared_ptr</code>, <code>std::weak_ptr</code></label></li>
+      <li><input type="checkbox" id="p2-1-5"><label for="p2-1-5">Move semantics: <code>std::move</code>, rvalue references</label></li>
+      <li><input type="checkbox" id="p2-1-6"><label for="p2-1-6"><code>override</code>, <code>final</code>, <code>= default</code>, <code>= delete</code></label></li>
+    </ul>
+
+    <h3>2.2 C++17</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p2-2-1"><label for="p2-2-1"><code>std::optional</code>, <code>std::variant</code>, <code>std::any</code></label></li>
+      <li><input type="checkbox" id="p2-2-2"><label for="p2-2-2">Structured bindings, <code>if</code>/<code>switch</code> with initializer</label></li>
+      <li><input type="checkbox" id="p2-2-3"><label for="p2-2-3"><code>std::string_view</code> in APIs</label></li>
+      <li><input type="checkbox" id="p2-2-4"><label for="p2-2-4"><code>std::filesystem</code></label></li>
+      <li><input type="checkbox" id="p2-2-5"><label for="p2-2-5">Fold expressions (intro)</label></li>
+    </ul>
+
+    <h3>2.3 C++20</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p2-3-1"><label for="p2-3-1">Concepts &amp; <code>requires</code></label></li>
+      <li><input type="checkbox" id="p2-3-2"><label for="p2-3-2">Ranges (<code>std::ranges</code>)</label></li>
+      <li><input type="checkbox" id="p2-3-3"><label for="p2-3-3">Coroutines (overview; deep dive later)</label></li>
+      <li><input type="checkbox" id="p2-3-4"><label for="p2-3-4"><code>constexpr</code> / <code>consteval</code> algorithms</label></li>
+      <li><input type="checkbox" id="p2-3-5"><label for="p2-3-5">Modules (overview; know they exist)</label></li>
+    </ul>
+
+    <h3>2.4 C++23 (awareness)</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p2-4-1"><label for="p2-4-1"><code>std::expected</code>, <code>std::print</code></label></li>
+      <li><input type="checkbox" id="p2-4-2"><label for="p2-4-2">Deducing <code>this</code>, <code>if consteval</code></label></li>
+      <li><input type="checkbox" id="p2-4-3"><label for="p2-4-3"><code>std::generator</code>, <code>std::mdspan</code> (as needed)</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Refactor Phase 1 code to C++20: smart pointers, <code>string_view</code> parameters, <code>optional</code> for failed lookups.</p>
+
+    <p class="resources"><strong>Resources:</strong> <a href="https://en.cppreference.com/">cppreference</a>, <em>Effective Modern C++</em> (Meyers)</p>
+
+    <hr>
+
+    <h2 id="phase-3">Phase 3 — Memory, Ownership &amp; Safety</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Reason about lifetimes, leaks, and UB without guessing.</p>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="p3-1"><label for="p3-1">Stack vs heap; when allocation happens</label></li>
+      <li><input type="checkbox" id="p3-2"><label for="p3-2">RAII — the central idea of C++ resource management</label></li>
+      <li><input type="checkbox" id="p3-3"><label for="p3-3">Copy vs move semantics in depth</label></li>
+      <li><input type="checkbox" id="p3-4"><label for="p3-4">Perfect forwarding, <code>std::forward</code>, universal references</label></li>
+      <li><input type="checkbox" id="p3-5"><label for="p3-5">Rule of Zero / Three / Five (full understanding)</label></li>
+      <li><input type="checkbox" id="p3-6"><label for="p3-6">Allocator awareness (<code>std::allocator</code>, PMR overview)</label></li>
+      <li><input type="checkbox" id="p3-7"><label for="p3-7">Undefined behavior: dangling refs, use-after-free, data races</label></li>
+      <li><input type="checkbox" id="p3-8"><label for="p3-8">Sanitizers: ASan, UBSan, TSan — run them regularly</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Implement a <code>unique_ptr</code>-like template and a move-only <code>Buffer</code> class.</p>
+
+    <p class="resources"><strong>Resources:</strong> <em>C++ Move Semantics</em> (Klaus Iglberger); <a href="https://www.youtube.com/user/CppCon">CppCon talks on value categories</a></p>
+
+    <hr>
+
+    <h2 id="phase-4">Phase 4 — OOP, Design &amp; Architecture</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Choose patterns deliberately, not by habit.</p>
+
+    <h3>4.1 OOP in C++</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p4-1-1"><label for="p4-1-1">Composition vs inheritance</label></li>
+      <li><input type="checkbox" id="p4-1-2"><label for="p4-1-2">Virtual functions, vtables, performance cost</label></li>
+      <li><input type="checkbox" id="p4-1-3"><label for="p4-1-3">Abstract interfaces, non-virtual interface idiom</label></li>
+      <li><input type="checkbox" id="p4-1-4"><label for="p4-1-4">CRTP (Curiously Recurring Template Pattern)</label></li>
+    </ul>
+
+    <h3>4.2 Design patterns (C++-specific angle)</h3>
+    <ul class="checklist">
+      <li class="done"><input type="checkbox" id="p4-2-1" checked><label for="p4-2-1">Singleton — see <a href="singleton.md"><code>singleton.md</code></a></label></li>
+      <li><input type="checkbox" id="p4-2-2"><label for="p4-2-2">Factory / Abstract Factory</label></li>
+      <li><input type="checkbox" id="p4-2-3"><label for="p4-2-3">Strategy, Observer, Command</label></li>
+      <li><input type="checkbox" id="p4-2-4"><label for="p4-2-4">RAII wrappers (Scope Guard, unique resource handles)</label></li>
+      <li><input type="checkbox" id="p4-2-5"><label for="p4-2-5">Pimpl idiom</label></li>
+      <li><input type="checkbox" id="p4-2-6"><label for="p4-2-6">When <strong>not</strong> to use Singleton (Dependency Injection)</label></li>
+    </ul>
+
+    <h3>4.3 Architecture</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p4-3-1"><label for="p4-3-1">SOLID principles in C++ terms</label></li>
+      <li><input type="checkbox" id="p4-3-2"><label for="p4-3-2">Header-only vs compiled libraries</label></li>
+      <li><input type="checkbox" id="p4-3-3"><label for="p4-3-3">API design: value types at boundaries, minimize headers</label></li>
+      <li><input type="checkbox" id="p4-3-4"><label for="p4-3-4">Testing seams: interfaces, dependency injection, fakes</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Build a tiny plugin-style system using an abstract <code>Logger</code> interface with console and file implementations.</p>
+
+    <p class="resources"><strong>Resources:</strong> <em>Design Patterns</em> (GoF) — selective chapters; <em>Embracing Modern C++ Safely</em> (Lakos et al.)</p>
+
+    <hr>
+
+    <h2 id="phase-5">Phase 5 — STL &amp; Generic Programming</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Use the standard library fluently and write reusable generic code.</p>
+
+    <h3>5.1 Containers &amp; algorithms</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p5-1-1"><label for="p5-1-1"><code>vector</code>, <code>deque</code>, <code>list</code>, <code>map</code>/<code>unordered_map</code>, <code>set</code>/<code>unordered_set</code></label></li>
+      <li><input type="checkbox" id="p5-1-2"><label for="p5-1-2">Iterator categories, <code>begin</code>/<code>end</code>, reverse iterators</label></li>
+      <li><input type="checkbox" id="p5-1-3"><label for="p5-1-3"><code>&lt;algorithm&gt;</code>: <code>sort</code>, <code>find</code>, <code>transform</code>, <code>accumulate</code>, <code>ranges::</code></label></li>
+      <li><input type="checkbox" id="p5-1-4"><label for="p5-1-4">Complexity guarantees (know Big-O of common operations)</label></li>
+    </ul>
+
+    <h3>5.2 Templates</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p5-2-1"><label for="p5-2-1">Function &amp; class templates</label></li>
+      <li><input type="checkbox" id="p5-2-2"><label for="p5-2-2">Template argument deduction, CTAD</label></li>
+      <li><input type="checkbox" id="p5-2-3"><label for="p5-2-3">Non-type template parameters</label></li>
+      <li><input type="checkbox" id="p5-2-4"><label for="p5-2-4">Variadic templates, <code>sizeof...</code>, fold expressions</label></li>
+      <li><input type="checkbox" id="p5-2-5"><label for="p5-2-5">SFINAE vs Concepts (prefer Concepts in new code)</label></li>
+      <li><input type="checkbox" id="p5-2-6"><label for="p5-2-6">Template specialization (full &amp; partial)</label></li>
+    </ul>
+
+    <h3>5.3 Advanced STL</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p5-3-1"><label for="p5-3-1">Custom allocators / <code>std::pmr</code></label></li>
+      <li><input type="checkbox" id="p5-3-2"><label for="p5-3-2"><code>std::span</code>, <code>std::array</code></label></li>
+      <li><input type="checkbox" id="p5-3-3"><label for="p5-3-3">Chrono (<code>std::chrono</code>)</label></li>
+      <li><input type="checkbox" id="p5-3-4"><label for="p5-3-4">Random (<code>&lt;random&gt;</code>)</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Implement a generic <code>cache</code> with LRU eviction using <code>unordered_map</code> + <code>list</code>, constrained with C++20 concepts.</p>
+
+    <p class="resources"><strong>Resources:</strong> <em>The C++ Standard Library</em> (Josuttis); <em>C++ Templates: The Complete Guide</em> (Vandevoorde et al.)</p>
+
+    <hr>
+
+    <h2 id="phase-6">Phase 6 — Concurrency &amp; Parallelism</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Write correct multi-threaded code; know what makes it wrong.</p>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="p6-1"><label for="p6-1"><code>std::thread</code>, <code>join</code> vs <code>detach</code></label></li>
+      <li><input type="checkbox" id="p6-2"><label for="p6-2"><code>std::mutex</code>, <code>lock_guard</code>, <code>unique_lock</code>, <code>scoped_lock</code></label></li>
+      <li><input type="checkbox" id="p6-3"><label for="p6-3"><code>std::condition_variable</code></label></li>
+      <li><input type="checkbox" id="p6-4"><label for="p6-4"><code>std::atomic</code>, memory orders (start with <code>seq_cst</code>, then learn relaxed/acquire/release)</label></li>
+      <li><input type="checkbox" id="p6-5"><label for="p6-5"><code>std::async</code>, <code>std::future</code>, <code>std::promise</code></label></li>
+      <li><input type="checkbox" id="p6-6"><label for="p6-6">Thread-safe queues and the producer–consumer pattern</label></li>
+      <li><input type="checkbox" id="p6-7"><label for="p6-7">Data races, deadlocks, lock ordering</label></li>
+      <li><input type="checkbox" id="p6-8"><label for="p6-8"><code>std::jthread</code>, <code>std::stop_token</code> (C++20)</label></li>
+      <li><input type="checkbox" id="p6-9"><label for="p6-9">Parallel algorithms (<code>std::execution::par</code>)</label></li>
+      <li><input type="checkbox" id="p6-10"><label for="p6-10">Coroutines for async I/O (optional deep dive)</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Thread-safe bounded queue + 2 producers / 2 consumers with clean shutdown.</p>
+
+    <p class="resources"><strong>Resources:</strong> <em>C++ Concurrency in Action</em> (Williams); CppCon concurrency talks</p>
+
+    <hr>
+
+    <h2 id="phase-7">Phase 7 — Systems &amp; Low-Level C++</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Understand what the machine and OS actually do with your code.</p>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="p7-1"><label for="p7-1">Object representation: layout, padding, alignment (<code>alignas</code>)</label></li>
+      <li><input type="checkbox" id="p7-2"><label for="p7-2">ABI basics: name mangling, calling conventions (overview)</label></li>
+      <li><input type="checkbox" id="p7-3"><label for="p7-3"><code>volatile</code> vs <code>atomic</code> (know <code>volatile</code> is not for threading)</label></li>
+      <li><input type="checkbox" id="p7-4"><label for="p7-4">Bit manipulation, <code>std::bit_cast</code></label></li>
+      <li><input type="checkbox" id="p7-5"><label for="p7-5">Placement new, custom memory pools</label></li>
+      <li><input type="checkbox" id="p7-6"><label for="p7-6">Signals, <code>errno</code>, POSIX basics (as needed)</label></li>
+      <li><input type="checkbox" id="p7-7"><label for="p7-7">Networking with Boost.Asio or POSIX sockets</label></li>
+      <li><input type="checkbox" id="p7-8"><label for="p7-8">Embedded constraints: no heap, deterministic destructors</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Serialize a struct to bytes with explicit endianness and alignment checks using <code>static_assert</code>.</p>
+
+    <p class="resources"><strong>Resources:</strong> <em>Computer Systems: A Programmer's Perspective</em> (Bryant &amp; O'Hallaron); <a href="https://godbolt.org/">Compiler Explorer</a></p>
+
+    <hr>
+
+    <h2 id="phase-8">Phase 8 — Tooling, Build &amp; Quality</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Work like a professional on real codebases.</p>
+
+    <ul class="checklist">
+      <li><input type="checkbox" id="p8-1"><label for="p8-1">CMake: targets, <code>INTERFACE</code> libraries, <code>FetchContent</code>, install/export</label></li>
+      <li><input type="checkbox" id="p8-2"><label for="p8-2">Package managers: vcpkg or Conan</label></li>
+      <li><input type="checkbox" id="p8-3"><label for="p8-3">Static analysis: <code>clang-tidy</code>, <code>cppcheck</code></label></li>
+      <li><input type="checkbox" id="p8-4"><label for="p8-4">Formatting: <code>clang-format</code></label></li>
+      <li><input type="checkbox" id="p8-5"><label for="p8-5">Testing: Google Test / Catch2</label></li>
+      <li><input type="checkbox" id="p8-6"><label for="p8-6">Benchmarking: Google Benchmark</label></li>
+      <li><input type="checkbox" id="p8-7"><label for="p8-7">CI: GitHub Actions (build + test matrix)</label></li>
+      <li><input type="checkbox" id="p8-8"><label for="p8-8">Code coverage (gcov/lcov)</label></li>
+      <li><input type="checkbox" id="p8-9"><label for="p8-9">Documentation: Doxygen</label></li>
+    </ul>
+
+    <p class="exercise"><strong>Exercise:</strong> Add CMake + Catch2 tests + clang-tidy to one of your earlier exercises; run in CI.</p>
+
+    <p class="resources"><strong>Resources:</strong> <a href="https://llvm.org/docs/CodingStandards.html">LLVM coding standards</a>; <a href="https://google.github.io/styleguide/cppguide.html">Google C++ Style Guide</a></p>
+
+    <hr>
+
+    <h2 id="phase-9">Phase 9 — Expert Topics (Ongoing)</h2>
+
+    <p class="phase-goal"><strong>Goal:</strong> Depth that separates experts from advanced users.</p>
+
+    <h3>9.1 Language depth</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p9-1-1"><label for="p9-1-1">Read the standard for topics you use often (start with <code>[class]</code>, <code>[except]</code>, <code>[thread]</code>)</label></li>
+      <li><input type="checkbox" id="p9-1-2"><label for="p9-1-2">Exception safety guarantees: basic, strong, noexcept</label></li>
+      <li><input type="checkbox" id="p9-1-3"><label for="p9-1-3">Expression templates, CRTP libraries (Eigen-style)</label></li>
+      <li><input type="checkbox" id="p9-1-4"><label for="p9-1-4">Type erasure (<code>std::function</code>, custom small-buffer type erasure)</label></li>
+      <li><input type="checkbox" id="p9-1-5"><label for="p9-1-5">Metaprogramming: <code>constexpr</code> computation, <code>std::tuple</code> algorithms</label></li>
+    </ul>
+
+    <h3>9.2 Performance engineering</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p9-2-1"><label for="p9-2-1">CPU caches, false sharing, branch prediction</label></li>
+      <li><input type="checkbox" id="p9-2-2"><label for="p9-2-2">Profile before optimizing (perf, VTune, Instruments)</label></li>
+      <li><input type="checkbox" id="p9-2-3"><label for="p9-2-3">SIMD intrinsics (AVX2/NEON) when justified</label></li>
+      <li><input type="checkbox" id="p9-2-4"><label for="p9-2-4">Zero-copy designs, memory pools, arena allocators</label></li>
+      <li><input type="checkbox" id="p9-2-5"><label for="p9-2-5">Link-time optimization (LTO), PGO</label></li>
+    </ul>
+
+    <h3>9.3 Domain expertise (pick 1–2)</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p9-3-1"><label for="p9-3-1">Game engines / real-time graphics (OpenGL/Vulkan, ECS)</label></li>
+      <li><input type="checkbox" id="p9-3-2"><label for="p9-3-2">High-frequency / low-latency systems</label></li>
+      <li><input type="checkbox" id="p9-3-3"><label for="p9-3-3">Compilers &amp; language tooling (Clang, LLVM)</label></li>
+      <li><input type="checkbox" id="p9-3-4"><label for="p9-3-4">Distributed systems (gRPC, serialization)</label></li>
+      <li><input type="checkbox" id="p9-3-5"><label for="p9-3-5">Scientific / numerical computing</label></li>
+    </ul>
+
+    <h3>9.4 Community &amp; craft</h3>
+    <ul class="checklist">
+      <li><input type="checkbox" id="p9-4-1"><label for="p9-4-1">Read high-quality open source: LLVM, Abseil, fmt, eastl</label></li>
+      <li><input type="checkbox" id="p9-4-2"><label for="p9-4-2">Contribute a small PR to an OSS C++ project</label></li>
+      <li><input type="checkbox" id="p9-4-3"><label for="p9-4-3">Watch 2–3 CppCon talks per month</label></li>
+      <li><input type="checkbox" id="p9-4-4"><label for="p9-4-4">Write technical posts explaining one topic deeply</label></li>
+    </ul>
+
+    <p><strong>Capstone project ideas (pick one, build over 4–8 weeks):</strong></p>
+    <ol>
+      <li>Memory-safe string builder with small-string optimization</li>
+      <li>Thread pool with work stealing</li>
+      <li>Header-only JSON or INI parser with tests and benchmarks</li>
+      <li>Mini interpreter or bytecode VM</li>
+      <li>HTTP server using C++20 coroutines + Asio</li>
+    </ol>
+
+    <hr>
+
+    <h2 id="weekly-study">Weekly Study Template</h2>
+
+    <p>Use this rhythm for each topic:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Activity</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Mon</td><td>Read one section of a book / cppreference</td><td>1–2 h</td></tr>
+        <tr><td>Tue</td><td>Small isolated exercise</td><td>1–2 h</td></tr>
+        <tr><td>Wed</td><td>Read + notes (add a <code>.md</code> to this repo)</td><td>1–2 h</td></tr>
+        <tr><td>Thu</td><td>Extend exercise or refactor with modern C++</td><td>1–2 h</td></tr>
+        <tr><td>Fri</td><td>Review: explain the topic out loud or in writing</td><td>30 min</td></tr>
+        <tr><td>Sat</td><td>Optional: CppCon talk or open-source reading</td><td>1–2 h</td></tr>
+        <tr><td>Sun</td><td>Rest or catch-up</td><td>—</td></tr>
+      </tbody>
+    </table>
+
+    <hr>
+
+    <h2 id="reading">Recommended Reading (in order)</h2>
+
+    <ol>
+      <li><em>A Tour of C++</em> — Bjarne Stroustrup (orientation)</li>
+      <li><em>Effective Modern C++</em> — Scott Meyers (C++11/14 idioms)</li>
+      <li><em>A Tour of C++</em>, 3rd ed. / <em>C++20</em> coverage — or <em>C++20 - The Complete Guide</em> (Kremlin)</li>
+      <li><em>C++ Concurrency in Action</em>, 2nd ed. — Anthony Williams</li>
+      <li><em>Embracing Modern C++ Safely</em> — Lakos, Romeo, Khlebnikov, Meredith</li>
+      <li><em>C++ Templates: The Complete Guide</em>, 2nd ed. — Vandevoorde, Josuttis, et al.</li>
+      <li><em>The C++ Programming Language</em> — Stroustrup (reference, not cover-to-cover)</li>
+    </ol>
+
+    <hr>
+
+    <h2 id="progress">Progress Tracker</h2>
+
+    <p>Copy this to a personal branch or <code>PROGRESS.md</code> and update weekly.</p>
+
+    <pre><code>Started: ____-__-__
+Current phase: __
+Hours this week: __
+Topics completed this month: __
+Capstone: __ (not started / in progress / done)</code></pre>
+
+    <hr>
+
+    <h2 id="repo-structure">Repo Structure (suggested)</h2>
+
+    <pre><code>nice-to-meet-cpp/
+├── README.md              ← this plan
+├── singleton.md             ← example note (Phase 4)
+├── notes/                   ← your topic write-ups
+├── exercises/
+│   ├── phase-01-foundations/
+│   ├── phase-02-modern-cpp/
+│   └── ...
+├── capstone/                ← final project
+└── CMakeLists.txt           ← add when you start Phase 0</code></pre>
+
+    <hr>
+
+    <h2 id="expert">What "Expert" Means</h2>
+
+    <p>You are approaching <strong>expert</strong> when you can:</p>
+
+    <ul>
+      <li>Choose between two correct designs and justify the trade-off (performance, safety, API stability)</li>
+      <li>Debug UB and concurrency bugs using sanitizer output and assembly intuition</li>
+      <li>Read unfamiliar template code without paralysis</li>
+      <li>Review others' C++ and give actionable, standards-grounded feedback</li>
+      <li>Contribute meaningfully to a production C++ codebase within days</li>
+    </ul>
+
+    <p>Expertise is not memorizing every standard paragraph — it is <strong>deep judgment</strong> built from years of reading, writing, breaking, and fixing C++.</p>
+
+    <p>Good luck. Start with Phase 0 this week.</p>
+  </div>
+</body>
+</html>
